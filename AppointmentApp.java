@@ -1,0 +1,120 @@
+
+import java.util.Scanner;
+
+public class AppointmentApp {
+
+    private Service[] services;
+    private TimeSlot[] slots;
+    private Scanner input;
+
+    public AppointmentApp() {
+
+        input = new Scanner(System.in);
+
+        // Available Car Wash Services
+        services = new Service[] {
+            new BasicService("S01", "Basic Car Wash", 150, 30),
+            new PremiumService("S02", "Premium Car Wash", 300, 45),
+            new BasicService("S03", "Basic SUV Wash", 200, 40),
+            new PremiumService("S04", "Premium SUV Wash", 400, 60)
+        };
+
+        // Available Time Slots
+        slots = new TimeSlot[] {
+            new TimeSlot(1, "8:00 AM"),
+            new TimeSlot(2, "9:00 AM"),
+            new TimeSlot(3, "10:00 AM"),
+            new TimeSlot(4, "11:00 AM"),
+            new TimeSlot(5, "1:00 PM"),
+            new TimeSlot(6, "2:00 PM")
+        };
+    }
+
+    public static void main(String[] args) {
+
+        AppointmentApp app = new AppointmentApp();
+        app.run();
+
+    }
+
+    // Main Menu
+    public void run() {
+
+        int choice = -1;
+
+        do {
+            System.out.println("\n================================");
+            System.out.println("     CAR WASH BOOKING SYSTEM");
+            System.out.println("================================");
+            System.out.println("[1] View Services and Slots");
+            System.out.println("[2] Book Appointment");
+            System.out.println("[0] Exit");
+            System.out.print("Enter choice: ");
+
+            try {
+                choice = Integer.parseInt(input.nextLine());
+
+                switch (choice) {
+
+                    case 1:
+                        displayServices();
+                        displaySlots();
+                        break;
+
+                    case 2:
+                        bookAppointment();
+                        break;
+
+                    case 0:
+                        System.out.println("Thank you for using our system!");
+                        break;
+
+                    default:
+                        System.out.println("Invalid menu choice!");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                choice = -1;
+            }
+
+        } while (choice != 0);
+    }
+
+    // Display Services
+    public void displayServices() {
+
+        System.out.println("\n========== CAR WASH SERVICES ==========");
+
+        for (Service service : services) {
+
+            System.out.println("Code: " + service.getCode());
+            System.out.println("Service: " + service.getName());
+            System.out.println("Duration: " + service.getDuration() + " minutes");
+            System.out.printf("Fee: PHP %.2f%n", service.computeFee());
+            System.out.println("---------------------------------------");
+        }
+    }
+
+    // Display Time Slots
+    public void displaySlots() {
+
+        System.out.println("\n========== AVAILABLE TIME SLOTS ==========");
+
+        for (TimeSlot slot : slots) {
+
+            String status = slot.isTaken() ? "Taken" : "Open";
+
+            System.out.println(
+                slot.getSlotNumber() + ". " +
+                slot.getTime() + " - " + status
+            );
+
+            if (slot.isTaken()) {
+                System.out.println("   Customer: " + slot.getCustomerName());
+                System.out.println("   Service: " + slot.getServiceName());
+            }
+        }
+    }
+
+}
