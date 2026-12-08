@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class AppointmentApp {
@@ -11,7 +10,6 @@ public class AppointmentApp {
 
         input = new Scanner(System.in);
 
-        // Available Car Wash Services
         services = new Service[] {
             new BasicService("S01", "Basic Car Wash", 150, 30),
             new PremiumService("S02", "Premium Car Wash", 300, 45),
@@ -19,7 +17,6 @@ public class AppointmentApp {
             new PremiumService("S04", "Premium SUV Wash", 400, 60)
         };
 
-        // Available Time Slots
         slots = new TimeSlot[] {
             new TimeSlot(1, "8:00 AM"),
             new TimeSlot(2, "9:00 AM"),
@@ -34,13 +31,11 @@ public class AppointmentApp {
 
         AppointmentApp app = new AppointmentApp();
         app.run();
-
     }
 
-    // Main Menu
     public void run() {
 
-        int choice = -1;
+        int choice;
 
         do {
             System.out.println("\n================================");
@@ -51,37 +46,31 @@ public class AppointmentApp {
             System.out.println("[0] Exit");
             System.out.print("Enter choice: ");
 
-            try {
-                choice = Integer.parseInt(input.nextLine());
+            choice = input.nextInt();
+            input.nextLine();
 
-                switch (choice) {
+            switch (choice) {
 
-                    case 1:
-                        displayServices();
-                        displaySlots();
-                        break;
+                case 1:
+                    displayServices();
+                    displaySlots();
+                    break;
 
-                    case 2:
-                        bookAppointment();
-                        break;
+                case 2:
+                    System.out.println("Booking feature is not available yet.");
+                    break;
 
-                    case 0:
-                        System.out.println("Thank you for using our system!");
-                        break;
+                case 0:
+                    System.out.println("Thank you for using our system!");
+                    break;
 
-                    default:
-                        System.out.println("Invalid menu choice!");
-                }
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input! Please enter a number.");
-                choice = -1;
+                default:
+                    System.out.println("Invalid menu choice!");
             }
 
         } while (choice != 0);
     }
 
-    // Display Services
     public void displayServices() {
 
         System.out.println("\n========== CAR WASH SERVICES ==========");
@@ -96,7 +85,6 @@ public class AppointmentApp {
         }
     }
 
-    // Display Time Slots
     public void displaySlots() {
 
         System.out.println("\n========== AVAILABLE TIME SLOTS ==========");
@@ -109,12 +97,6 @@ public class AppointmentApp {
                 slot.getSlotNumber() + ". " +
                 slot.getTime() + " - " + status
             );
-
-            if (slot.isTaken()) {
-                System.out.println("   Customer: " + slot.getCustomerName());
-                System.out.println("   Service: " + slot.getServiceName());
-            }
         }
     }
-
 }
