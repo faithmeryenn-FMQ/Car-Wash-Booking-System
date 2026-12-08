@@ -57,7 +57,7 @@ public class AppointmentApp {
                     break;
 
                 case 2:
-                    System.out.println("Booking feature is not available yet.");
+                    bookAppointment();
                     break;
 
                 case 0:
@@ -99,4 +99,26 @@ public class AppointmentApp {
             );
         }
     }
+        public void bookAppointment() {
+
+    displayServices();
+
+    System.out.print("\nEnter service code: ");
+    String serviceCode = input.nextLine();
+
+    Service selectedService = null;
+            for (Service service : services) {
+
+                if (service.getCode().equalsIgnoreCase(serviceCode)){
+                    selectedService = service;
+                    break;
+                }
+            }
+            if (selectedService == null) {
+             System.out.println("Invalid service code!");
+             return;
+            }
+            System.out.println("Selected Service: " + selectedService.getName());
+
 }
+    }
