@@ -20,7 +20,7 @@ public class AppointmentApp {
         slots = new TimeSlot[] {
             new TimeSlot(1, "8:00 AM"),
             new TimeSlot(2, "9:00 AM"),
-            new TimeSlot(3, "10:00 AM"),
+            new TimeSlot(3, "10:00 AM"),    
             new TimeSlot(4, "11:00 AM"),
             new TimeSlot(5, "1:00 PM"),
             new TimeSlot(6, "2:00 PM")
@@ -71,7 +71,7 @@ public class AppointmentApp {
         } while (choice != 0);
     }
 
-    public void displayServices() {
+         public void displayServices() {
 
         System.out.println("\n========== CAR WASH SERVICES ==========");
 
@@ -99,26 +99,29 @@ public class AppointmentApp {
             );
         }
     }
-        public void bookAppointment() {
+         public void bookAppointment() {
 
-    displayServices();
+        displayServices();
 
-    System.out.print("\nEnter service code: ");
-    String serviceCode = input.nextLine();
+        System.out.print("\nEnter service code: ");
+        String serviceCode = input.nextLine();
 
-    Service selectedService = null;
-            for (Service service : services) {
+        Service selectedService = null;
 
-                if (service.getCode().equalsIgnoreCase(serviceCode)){
-                    selectedService = service;
-                    break;
-                }
+        for (Service service : services) {
+
+            if (service.getCode().equalsIgnoreCase(serviceCode)) {
+                selectedService = service;
+                break;
             }
-            if (selectedService == null) {
-             System.out.println("Invalid service code!");
-             return;
-            }
-            System.out.println("Selected Service: " + selectedService.getName());
+        }
+
+        if (selectedService == null) {
+            System.out.println("Invalid service code!");
+            return;
+        }
+
+        System.out.println("Selected Service: " + selectedService.getName());
 
             public void bookAppointment() {
 
@@ -185,5 +188,43 @@ public class AppointmentApp {
 }
 }
 
-}
+        displaySlots();
+
+        System.out.print("\nEnter slot number: ");
+        int slotNumber = input.nextInt();
+        input.nextLine();
+
+        TimeSlot selectedSlot = null;
+
+        for (TimeSlot slot : slots) {
+
+            if (slot.getSlotNumber() == slotNumber) {
+                selectedSlot = slot;
+                break;
+            }
+        }
+
+        if (selectedSlot == null) {
+            System.out.println("Invalid slot number!");
+            return;
+        }
+
+        if (selectedSlot.isTaken()) {
+            System.out.println("Sorry, that slot is already taken!");
+            return;
+        }
+
+        System.out.print("Enter customer name: ");
+        String customerName = input.nextLine();
+
+        selectedSlot.book(customerName, selectedService.getName());
+
+        System.out.println("\n====== BOOKING CONFIRMED ======");
+        System.out.println("Customer: " + customerName);
+        System.out.println("Service: " + selectedService.getName());
+        System.out.println("Time: " + selectedSlot.getTime());
+        System.out.printf("Total Fee: PHP %.2f%n", selectedService.computeFee());
+        System.out.println("===============================");
     }
+}
+    
