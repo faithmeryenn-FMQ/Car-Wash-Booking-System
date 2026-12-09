@@ -120,5 +120,64 @@ public class AppointmentApp {
             }
             System.out.println("Selected Service: " + selectedService.getName());
 
+            public void bookAppointment() {
+
+    displayServices();
+
+    System.out.print("\nEnter service code: ");
+    String serviceCode = input.nextLine();
+
+    Service selectedService = null;
+    for (Service service : services) {
+        if (service.getCode().equalsIgnoreCase(serviceCode)) {
+            selectedService = service;
+            break;
+        }
+    }
+
+    if (selectedService == null) {
+        System.out.println("Invalid service code!");
+        return;
+    }
+
+    System.out.println("Selected Service: " + selectedService.getName());
+
+    displaySlots();
+
+    System.out.print("\nEnter slot number: ");
+    int slotNumber = input.nextInt();
+    input.nextLine();
+
+    TimeSlot selectedSlot = null;
+    for (TimeSlot slot : slots) {
+        if (slot.getSlotNumber() == slotNumber) {
+            selectedSlot = slot;
+            break;
+        }
+    }
+
+    if (selectedSlot == null) {
+        System.out.println("Invalid slot number!");
+        return;
+    }
+
+    if (selectedSlot.isTaken()) {
+        System.out.println("Sorry, that slot is already taken!");
+        return;
+    }
+
+    System.out.print("Enter customer name: ");
+    String customerName = input.nextLine();
+
+    selectedSlot.book(customerName, selectedService.getName());
+
+    System.out.println("\n====== BOOKING CONFIRMED ======");
+    System.out.println("Customer: " + customerName);
+    System.out.println("Service: " + selectedService.getName());
+    System.out.println("Time: " + selectedSlot.getTime());
+    System.out.printf("Total Fee: PHP %.2f%n", selectedService.computeFee());
+    System.out.println("===============================");
+}
+
 }
     }
