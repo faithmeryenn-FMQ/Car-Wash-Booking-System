@@ -6,6 +6,6 @@ public class BasicService extends Service {
 
     @Override
     public double computeFee() {
-        return getBaseFee() + 0;
+        return getBaseFee();
     }
 }
