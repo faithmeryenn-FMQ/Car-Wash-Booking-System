@@ -177,6 +177,12 @@ public class AppointmentApp {
     System.out.println("Time: " + selectedSlot.getTime());
     System.out.printf("Total Fee: PHP %.2f%n", selectedService.computeFee());
     System.out.println("===============================");
+
+    public void book(String customerName, String serviceName) {
+    this.taken = true;
+    this.customerName = customerName;
+    this.serviceName = serviceName;
+}
 }
 
 }
