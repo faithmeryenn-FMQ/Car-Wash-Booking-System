@@ -95,11 +95,15 @@ public class AppointmentApp {
 
             System.out.println(
                 slot.getSlotNumber() + ". " +
-                slot.getTime() + " - " + status
+                slot.getTime() + " - " + status 
             );
+            if (slot.isTaken()) {
+                System.out.println(" Customer: " + slot.getCustomerName());
+                System.out.println(" Service: " + slot.getServiceName());
+            }
         }
     }
-           public void bookAppointment() {
+             void bookAppointment() {
 
         displayServices();
 
@@ -149,14 +153,25 @@ public class AppointmentApp {
 
         System.out.print("Enter customer name: ");
         String customerName = input.nextLine();
+        
+            if (customerName.trim().isEmpty()){
+                System.out.println("Customer name cannot be empty!");
+                return;
+            }
 
-        selectedSlot.book(customerName, selectedService.getName());
+        Schedulable booking = selectedSlot;
+        booking.book(customerName, selectedService.getName());
 
         System.out.println("\n====== BOOKING CONFIRMED ======");
         System.out.println("Customer: " + customerName);
         System.out.println("Service: " + selectedService.getName());
         System.out.println("Time: " + selectedSlot.getTime());
+        double baseFee = selectedService.getBaseFee();
+        double additionalFee = selectedService.computeFee() - baseFee;
+        System.out.printf("Base Fee: PHP %.2f%n", baseFee);
+        System.out.printf("Additional Fee: PHP %.2f%n", additionalFee);
         System.out.printf("Total Fee: PHP %.2f%n", selectedService.computeFee());
         System.out.println("===============================");
+        displaySlots();
     }
 }
