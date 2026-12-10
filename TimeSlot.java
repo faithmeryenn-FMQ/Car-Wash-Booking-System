@@ -37,7 +37,7 @@ public class TimeSlot {
     public void book(String customerName, String serviceName) {
         this.customerName = customerName;
         this.serviceName = serviceName;
-        this.taken = true;Get-Content TimeSlot.java
+        this.taken = true;
     }
 
     public void cancelBooking() {
