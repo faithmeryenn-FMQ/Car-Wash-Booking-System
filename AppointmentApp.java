@@ -35,7 +35,7 @@ public class AppointmentApp {
 
     public void run() {
 
-        int choice;
+        int choice = -1;
 
         do {
             System.out.println("\n================================");
@@ -46,8 +46,15 @@ public class AppointmentApp {
             System.out.println("[0] Exit");
             System.out.print("Enter choice: ");
 
+           if (input.hasNextInt()) {
             choice = input.nextInt();
             input.nextLine();
+        } else {
+             System.out.println("Invalid input! Please enter a number.");
+             input.nextLine();
+            choice = -1;
+            continue;
+            }
 
             switch (choice) {
 
@@ -129,8 +136,16 @@ public class AppointmentApp {
         displaySlots();
 
         System.out.print("\nEnter slot number: ");
-        int slotNumber = input.nextInt();
-        input.nextLine();
+        int slotNumber;
+        
+        if (input.hasNextInt()) {
+            slotNumber = input.nextInt();
+            input.nextLine();
+        } else {
+            System.out.println("Invalid input! Please enter a number.");
+            input.nextLine();
+            return;
+        }
 
         TimeSlot selectedSlot = null;
 
