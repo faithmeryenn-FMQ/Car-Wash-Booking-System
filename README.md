@@ -33,6 +33,18 @@ Features
 4. Run the program:
    `java AppointmentApp`
 
+   Testing
+
+1. The system can be tested using the following scenarios:
+2. Compile all Java files using javac *.java.
+3. Run the application using java AppointmentApp.
+4. View the available services and time slots.
+5. Book an appointment using a valid service code and available time slot.
+6. Try entering an invalid service code.
+7. Try entering an invalid or already taken slot number.
+8. Try entering an invalid customer name.
+9. Check if the booking summary displays the customer name, service, time slot, base fee, additional fee, and    total fee.
+
  OOP Concepts Used
 - Encapsulation
 - Inheritance
