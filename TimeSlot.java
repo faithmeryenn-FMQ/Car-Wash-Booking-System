@@ -34,10 +34,10 @@ public class TimeSlot {
         return serviceName;
     }
 
-    public void setBooking(String customerName, String serviceName) {
+    public void book(String customerName, String serviceName) {
         this.customerName = customerName;
         this.serviceName = serviceName;
-        this.taken = true;
+        this.taken = true;Get-Content TimeSlot.java
     }
 
     public void cancelBooking() {
