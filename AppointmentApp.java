@@ -110,15 +110,17 @@ public class AppointmentApp {
             }
         }
     }
-             void bookAppointment() {
+            public void bookAppointment() {
 
         displayServices();
-
-        System.out.print("\nEnter service code: ");
-        String serviceCode = input.nextLine();
-
+        
+        String serviceCode;
         Service selectedService = null;
 
+        while (selectedService == null) {
+            System.out.print("\nEnter service code: ");
+            serviceCode = input.nextLine();
+        
         for (Service service : services) {
             if (service.getCode().equalsIgnoreCase(serviceCode)) {
                 selectedService = service;
@@ -127,51 +129,52 @@ public class AppointmentApp {
         }
 
         if (selectedService == null) {
-            System.out.println("Invalid service code!");
-            return;
+             System.out.println("Invalid service code! Please try again.");
         }
+    }
 
         System.out.println("Selected Service: " + selectedService.getName());
 
-        displaySlots();
+        TimeSlot selectedSlot = null;
+            while (selectedSlot == null) {
+             displaySlots();
 
         System.out.print("\nEnter slot number: ");
-        int slotNumber;
-        
-        if (input.hasNextInt()) {
-            slotNumber = input.nextInt();
-            input.nextLine();
-        } else {
-            System.out.println("Invalid input! Please enter a number.");
-            input.nextLine();
-            return;
-        }
 
-        TimeSlot selectedSlot = null;
+         if (input.hasNextInt()) {
+            int slotNumber = input.nextInt();
+            input.nextLine();
 
-        for (TimeSlot slot : slots) {
+          for (TimeSlot slot : slots) {
             if (slot.getSlotNumber() == slotNumber) {
                 selectedSlot = slot;
                 break;
             }
+        }   
+             if (selectedSlot == null) {
+            System.out.println("Invalid slot number! Please try again.");
+        } else if (selectedSlot.isTaken()) {
+            System.out.println("Sorry, that slot is already taken! Choose another slot.");
+            selectedSlot = null;
         }
-
-        if (selectedSlot == null) {
-            System.out.println("Invalid slot number!");
-            return;
+        } else {
+            System.out.println("Invalid input! Please enter a number.");
+            input.nextLine();
+            
         }
+    }
+            
+        String customerName;
 
-        if (selectedSlot.isTaken()) {
-            System.out.println("Sorry, that slot is already taken!");
-            return;
-        }
-
+        while (true) {
         System.out.print("Enter customer name: ");
-        String customerName = input.nextLine();
+        customerName = input.nextLine().trim();
         
-            if (customerName.trim().isEmpty()){
-                System.out.println("Customer name cannot be empty!");
-                return;
+            if (customerName.isEmpty() || !customerName.matches("[a-zA-Z ]+")){
+                System.out.println(" Invalid input! Please enter a valid customer name. ");
+            }else{
+                break;
+            }
             }
 
         Schedulable booking = selectedSlot;
