@@ -1,6 +1,6 @@
 public interface Schedulable {
 
-    void book(int slot);
+    void book(String customerName, String serviceName);
 
-    void cancel();
+    void cancelBooking();
 }

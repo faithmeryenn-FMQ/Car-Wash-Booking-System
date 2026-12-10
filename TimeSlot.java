@@ -1,4 +1,4 @@
-public class TimeSlot {
+public class TimeSlot implements Schedulable{
 
     private int slotNumber;
     private String time;
@@ -33,13 +33,13 @@ public class TimeSlot {
     public String getServiceName() {
         return serviceName;
     }
-
+    @Override
     public void book(String customerName, String serviceName) {
         this.customerName = customerName;
         this.serviceName = serviceName;
         this.taken = true;
     }
-
+    @Override
     public void cancelBooking() {
         this.customerName = "";
         this.serviceName = "";
